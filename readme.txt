@@ -4,7 +4,7 @@ Tags: mcp, mcp-server, wordpress-mcp, claude, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,7 @@ Turn modules on or off on the Modules screen. All of these are included in EMCP 
 
 = Tools and abilities =
 
-EMCP Lite registers 154 tools as WordPress abilities through the Abilities API, and also exposes three read-only WordPress core abilities (site, user and environment info). Tools for Elementor, block plugins, themes and integrations appear only when that product is active, and a few Elementor widget and template tools also need Elementor Pro. Browse every tool in the [EMCP tool catalog](https://emcptools.com/tools/), which also lists tools from other EMCP editions.
+EMCP Lite registers 165 tools as WordPress abilities through the Abilities API, and also exposes three read-only WordPress core abilities (site, user and environment info). Tools for Elementor, block plugins, themes and integrations appear only when that product is active, and a few Elementor widget and template tools also need Elementor Pro. Browse every tool in the [EMCP tool catalog](https://emcptools.com/tools/), which also lists tools from other EMCP editions.
 
 **WordPress (37 tools)**
 
@@ -81,13 +81,19 @@ EMCP Lite registers 154 tools as WordPress abilities through the Abilities API, 
 * Astra: 2
 * Kadence: 2
 
-**Plugin integrations (10 tools)**
+**Plugin integrations (21 tools)**
 
 * ACF (Advanced Custom Fields): 2
 * Meta Box: 2
 * Contact Form 7: 2
 * Slim SEO: 2
 * Visibility: 2
+* Redirection: 2
+* Custom Post Type UI: 2
+* Pods: 2
+* WP Mail SMTP: 2
+* LiteSpeed Cache: 2
+* Wordfence: 1 (read-only)
 
 **History and safety (6 tools)**
 
@@ -259,11 +265,24 @@ Not every change. History shows which entries support undo. An undo can be refus
 
 == Changelog ==
 
+= 1.0.5 =
+
+Six native plugin integrations with guarded writes and History recovery.
+
+* New: LiteSpeed Cache, Redirection, WP Mail SMTP, Custom Post Type UI, Wordfence and Pods integrations. Wordfence is read-only; LiteSpeed invalidation requires a supported server.
+* New write tools start disabled. Enable them explicitly on the Tools screen.
+* Fixed: MCP clients and EMCP Cloud that leave out the MCP-Protocol-Version header failed after initialize with MCP Adapter 0.7. A missing header now uses the version the session negotiated.
+* Improved: Native write verification, quoted text preservation, conflict-aware undo and replay protection for mail tests.
+
 = 1.0.4 =
 
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+
+Adds six plugin integrations. New write tools start disabled; review them on the Tools screen.
 
 = 1.0.4 =
 
