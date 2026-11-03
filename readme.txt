@@ -1,10 +1,10 @@
-=== EMCP Tools – AI Page Builder for Elementor & Block Editor via MCP: Claude, ChatGPT, Cursor ===
+=== EMCP Tools – MCP Plugin for WordPress: Powerful Page Builder Abilities & Modules ===
 Contributors: mianshahzadraza
 Tags: mcp, mcp-server, wordpress-mcp, claude, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -265,6 +265,15 @@ Not every change. History shows which entries support undo. An undo can be refus
 
 == Changelog ==
 
+= 1.0.6 =
+
+Fixes pulling settings from EMCP Cloud and wp-admin errors for non-administrators on some sites, and corrects the ChatGPT App connection steps.
+
+* Fixed: Every wp-admin page showed a critical error for users who are not administrators when another plugin added a menu item with no capability.
+* Fixed: Pulling settings from EMCP Cloud now explains why it failed (for example, nothing pushed yet), reports how many settings it applied, keeps tools that newer versions switch off switched off.
+* Fixed: The cloud-config-sync MCP tool now applies pulled settings and pushes this site's own settings.
+* Fixed: The ChatGPT App steps on the Connection screen now match the app's Plugins flow.
+
 = 1.0.5 =
 
 Six native plugin integrations with guarded writes and History recovery.
@@ -279,6 +288,10 @@ Six native plugin integrations with guarded writes and History recovery.
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+
+Fixes pulling settings from EMCP Cloud and a critical error on wp-admin pages for non-administrators on some sites.
 
 = 1.0.5 =
 
