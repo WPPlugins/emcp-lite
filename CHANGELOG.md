@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.7
+
+- Fix quiet sites needing a reconnect in wp-admin: Gateway credentials keep their full life when they rotate, live credentials already cut short get it back once, and a daily background check renews a Cloud connection that has not renewed for a week. A site that already lapsed needs one last reconnect. The check runs on WP-Cron, so a site with no visits at all can still lapse.
+- Fix Disconnect, Gateway off and Re-issue on the Connection screen failing with an expired-link error.
+- Fix OAuth sign-in on every subsite of a subdirectory multisite.
+- Make Compact tool mode report which tools only read.
+- List each EMCP Pro builder's tested version on the Page Builders screen as a minimum, because later versions are supported too.
+
 ## 1.0.6
 
 - Fix every wp-admin page failing for users who are not administrators when another plugin adds a menu item with no capability (EMCP Tools issue #174).
