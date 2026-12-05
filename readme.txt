@@ -4,7 +4,7 @@ Tags: mcp, mcp-server, wordpress-mcp, claude, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,11 +12,11 @@ WordPress MCP server that lets Claude, ChatGPT or Cursor design Elementor and bl
 
 == Description ==
 
-EMCP Lite is a free WordPress MCP plugin for building editable pages in Elementor and Gutenberg. Connect Claude, ChatGPT, or Cursor to your site and describe the page you want. Your assistant builds it with native Elementor widgets or WordPress blocks that you can open and edit yourself.
+EMCP Lite, the free edition of EMCP Tools, lets your AI assistant design pages on your site, not just write posts. Ask Claude, ChatGPT, Cursor or Claude Code to "build a pricing page in our brand colors", and it lays out the page with Elementor containers and widgets or block editor blocks and patterns, using your brand kit.
 
-Try asking, “Draft a pricing page with three plans and a signup button for each.” Open the draft in your editor, adjust the layout or button text, and publish when you’re ready.
+It works by turning your site into a WordPress MCP server through the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP), the open standard AI assistants use to work with external tools. The same tools handle everyday work too: drafting posts, organizing media and updating menus.
 
-EMCP Lite connects through the free WordPress MCP Adapter. You choose which tools your assistant can use, and each request follows your WordPress user permissions. Direct connections work without an EMCP Cloud account or license key.
+Every request acts as the connected WordPress user, within that user's permissions and only through the tools you enable. Changes are logged, and supported changes can be undone from History.
 
 https://www.youtube.com/watch?v=8eHKzdzj2s0
 
@@ -271,6 +271,21 @@ Not every change. History shows which entries support undo. An undo can be refus
 
 == Changelog ==
 
+= 1.0.15 =
+
+* Fixed: Disconnecting from EMCP Cloud left the site under Account, Connected Sites, where it still counted toward the plan's site limit. Disconnect now removes it there too.
+* Fixed: A host malware scanner could stop the plugin from loading (#216 (https://github.com/msrbuilds/elementor-mcp/issues/216)). The security scanner's rule file has to describe malware, so some host scanners (for example Imunify360) delete, empty or rewrite it, and the plugin then failed on every admin page and REST request and could not be activated. Now scan-security runs its other checks and reports the malware check unavailable, an admin notice names the file to add to the scanner's ignore list, and every other tool keeps working.
+* Fixed: AI clients could not sign in on hosts that answer /.well-known/ requests themselves, such as SiteGround (#1 (https://github.com/msrbuilds/emcp-lite/issues/1)). The Connection screen's discovery check now offers "Create discovery files", which writes the two sign-in documents as plain files where clients look for them. EMCP never overwrites a file it did not write, keeps its files up to date when the site address changes, removes them when permalinks are set to Plain or the plugin is uninstalled, and refuses sites in a subfolder of their domain.
+* Fixed: AI clients could not sign in while a security plugin limited the REST API to logged-in users. EMCP now lets through only its own public sign-in routes for requests without credentials, and the MCP route only for a valid EMCP access token. This overrides a "REST API for logged-in users only" setting for AI clients that hold a valid EMCP token; the token still grants nothing more. The filter emcp_tools_oauth_rest_exemption turns it off.
+* Fixed: An AI client could be told its registration worked when it had not been saved. Registration now reads the new client back and answers with an error if it is missing. The Connection screen lists the last sign-in events under Connected apps, with a short client code and never a token.
+* Fixed: Saving a large Elementor page could run out of memory, because WordPress loaded a copy of the page from every revision while saving. A save also no longer reports failure when the page was stored but its History record could not be written.
+* Fixed: The WP Mail SMTP, LiteSpeed Cache, Wordfence, Custom Post Type UI, Pods and Redirection tools stopped at the next minor release of their plugin. They now accept the tested version and any later release in the same major series.
+* Security: Read tools check access to each post. Tools given a post id checked only that the user could edit posts, so an author could read another user's drafts, private posts and password-protected content; they now follow WordPress's own read rules, and list-posts and list-pages list only posts the user may read.
+* Security: A tool switched off on the Tools screen no longer runs through WordPress's own Abilities REST endpoint.
+* Security: The sign-in consent screen shows where the sign-in goes, warns that the app chose its own name, and warns when the app registered a few minutes earlier.
+* Security: Elementor writes by users without unfiltered_html are filtered the way Elementor filters them. EMCP Lite's direct save path skipped Elementor's own filter, so an editor could store scripts in an HTML widget.
+* Improved: When a tool call is refused, the AI client now sees its error code and short, safe details such as the version to retry with.
+
 = 1.0.14 =
 
 * New: An optional opt-in the first time an administrator opens EMCP Lite: share a few site details with EMCP and get product news by email after confirming. Skip is always one click, and Data sharing shows the state and turns sharing off at any time.
@@ -347,6 +362,10 @@ Six native plugin integrations with guarded writes and History recovery.
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.0.15 =
+
+Fixes AI sign-in on hosts that answer /.well-known/ themselves or limit the REST API, memory use on large Elementor pages, and loading when a host scanner removes a file. Security: read tools check access to each post; switched-off tools no longer run by any route.
 
 = 1.0.14 =
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.15
+
+- Fixed: Disconnecting from EMCP Cloud left the site under Account, Connected Sites, where it still counted toward the plan's site limit. Disconnect now removes it there too.
+- Fixed: A host malware scanner could stop the plugin from loading ([#216](https://github.com/msrbuilds/elementor-mcp/issues/216)). The security scanner's rule file has to describe malware, so some host scanners (for example Imunify360) delete, empty or rewrite it, and the plugin then failed on every admin page and REST request and could not be activated. Now scan-security runs its other checks and reports the malware check unavailable, an admin notice names the file to add to the scanner's ignore list, and every other tool keeps working.
+- Fixed: AI clients could not sign in on hosts that answer /.well-known/ requests themselves, such as SiteGround ([#1](https://github.com/msrbuilds/emcp-lite/issues/1)). The Connection screen's discovery check now offers "Create discovery files", which writes the two sign-in documents as plain files where clients look for them. EMCP never overwrites a file it did not write, keeps its files up to date when the site address changes, removes them when permalinks are set to Plain or the plugin is uninstalled, and refuses sites in a subfolder of their domain.
+- Fixed: AI clients could not sign in while a security plugin limited the REST API to logged-in users. EMCP now lets through only its own public sign-in routes for requests without credentials, and the MCP route only for a valid EMCP access token. This overrides a "REST API for logged-in users only" setting for AI clients that hold a valid EMCP token; the token still grants nothing more. The filter emcp_tools_oauth_rest_exemption turns it off.
+- Fixed: An AI client could be told its registration worked when it had not been saved. Registration now reads the new client back and answers with an error if it is missing. The Connection screen lists the last sign-in events under Connected apps, with a short client code and never a token.
+- Fixed: Saving a large Elementor page could run out of memory, because WordPress loaded a copy of the page from every revision while saving. A save also no longer reports failure when the page was stored but its History record could not be written.
+- Fixed: The WP Mail SMTP, LiteSpeed Cache, Wordfence, Custom Post Type UI, Pods and Redirection tools stopped at the next minor release of their plugin. They now accept the tested version and any later release in the same major series.
+- Security: Read tools check access to each post. Tools given a post id checked only that the user could edit posts, so an author could read another user's drafts, private posts and password-protected content; they now follow WordPress's own read rules, and list-posts and list-pages list only posts the user may read.
+- Security: A tool switched off on the Tools screen no longer runs through WordPress's own Abilities REST endpoint.
+- Security: The sign-in consent screen shows where the sign-in goes, warns that the app chose its own name, and warns when the app registered a few minutes earlier.
+- Security: Elementor writes by users without unfiltered_html are filtered the way Elementor filters them. EMCP Lite's direct save path skipped Elementor's own filter, so an editor could store scripts in an HTML widget.
+- Improved: When a tool call is refused, the AI client now sees its error code and short, safe details such as the version to retry with.
+
 ## 1.0.14
 
 - New: An optional opt-in the first time an administrator opens EMCP Lite: share a few site details with EMCP and get product news by email after confirming. Skip is always one click, and Data sharing shows the state and turns sharing off at any time.
